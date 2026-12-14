@@ -1191,14 +1191,6 @@ t.classList.add('run');});})();
       });
     },{rootMargin:'0px 0px -8% 0px',threshold:.1});
     els.forEach(function(el){el.classList.add('rv');io.observe(el);});
-    /* safety net: kuch browsers (Instagram in-app) me observer late/miss ho jata hai,
-       isliye scroll/interval par khud check karke reveal kar do, aur 4s baad sab dikha do */
-    function revealCheck(){var vh=window.innerHeight;els.forEach(function(el){if(el.classList.contains('in'))return;var r=el.getBoundingClientRect();if(r.top<vh*.96&&r.bottom>0)el.classList.add('in');});}
-    window.addEventListener('scroll',revealCheck,{passive:true});
-    window.addEventListener('resize',revealCheck);
-    setInterval(revealCheck,700);
-    setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},4000);
-    revealCheck();
     /* gentle image parallax inside Work cards */
     var pimgs=[].slice.call(document.querySelectorAll('#work .card .ph>img')),ticking=false;
     function par(){ticking=false;var vh=window.innerHeight;pimgs.forEach(function(im){var r=im.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var k=((r.top+r.height/2)/vh-.5);im.style.setProperty('--py',(k*-14).toFixed(1)+'px');});}
